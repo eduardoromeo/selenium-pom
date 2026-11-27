@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true" name="C:/Users/Eduardo/Documents/GitHub/curso Selenium/selenium-pom">
+        <classes>
+            <class name="com.selenium.pom.test.IFrameTest">
+                <methods>
+                    <include name="validarBotonFrame1"/>
+                    <include name="validarBotonFrame2"/>
+                </methods>
+            </class>
+            <class name="com.selenium.pom.test.LoginExcelTest">
+                <methods>
+                    <include name="loginUsuariosExcel"/>
+                </methods>
+            </class>
+            <class name="com.selenium.pom.test.LoginJsonTest">
+                <methods>
+                    <include name="loginUsuariosJson"/>
+                </methods>
+            </class>
+            <class name="com.selenium.pom.test.LoginTest">
+                <methods>
+                    <include name="loginExitoso"/>
+                </methods>
+            </class>
+            <class name="com.selenium.pom.test.ShadowDomTest">
+                <methods>
+                    <include name="validarIngresarNombre"/>
+                    <include name="validarIngresarApellido"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
