@@ -14,9 +14,12 @@ public class LoginJsonTest {
     LoginPage loginPage;
 
     @BeforeMethod
-    public void setup() {
+    @Parameters("browser")
+    public void setup(String browser) {
         loginPage = new LoginPage(driver);
-        driver = loginPage.chromeDriverConnection();
+        // driver = loginPage.chromeDriverConnection();
+        driver = loginPage.driverConnection(browser);
+        //driver = loginPage.driverConnectionCloud();
         loginPage.visit("https://www.saucedemo.com/");
     }
 
@@ -28,6 +31,13 @@ public class LoginJsonTest {
     @Test(dataProvider = "loginData")
     public void loginUsuariosJson(LoginData user) {
         loginPage.loginUser(user.getUsername(), user.getPassword());
+
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
         Assert.assertEquals(driver.getCurrentUrl(),
                 "https://www.saucedemo.com/inventory.html",
                 "El login fallo para: " + user.getUsername());
