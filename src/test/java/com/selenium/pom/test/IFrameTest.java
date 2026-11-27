@@ -31,6 +31,16 @@ public class IFrameTest {
         Assert.assertEquals(output.getText(), "You have clicked on iframe 1 button");
     }
 
+    @Test
+    public void validarBotonFrame2() {
+        driver.switchTo().frame("iframe2");
+        WebElement btnFrame1 = driver.findElement(By.xpath("//button[contains(.,'Click Me')]"));
+        btnFrame1.click();
+        driver.switchTo().defaultContent();
+        WebElement output = driver.findElement(By.id("message"));
+        System.out.println(output.getText());
+        Assert.assertEquals(output.getText(), "You have clicked on iframe 2 button");
+    }
     @AfterMethod
     public void tearDown() {
         if (driver != null) {
